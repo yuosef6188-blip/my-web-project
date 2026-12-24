@@ -1,0 +1,67 @@
+دن فرم صورت شما می‌شود.",
+                style2: "اسپایکی مدرن با خط ریش تیز"
+            }
+        ];
+
+        let lastSelectedStyle = "";
+
+        function startAIAnalysis() {
+            if (!uploadedImage) return;
+
+            const previewBox = document.getElementById('previewContainer');
+            previewBox.classList.add('scanning');
+
+            document.getElementById('aiPlaceholder').classList.add('hidden');
+            document.getElementById('aiResult').classList.add('hidden');
+            document.getElementById('aiLoading').classList.remove('hidden');
+
+            const loadingText = document.getElementById('loadingText');
+            setTimeout(() => { loadingText.innerText = "محاسبه نسبت طلایی چهره..."; }, 900);
+            setTimeout(() => { loadingText.innerText = "تطبیق با بانک اطلاعاتی مدل‌های روز..."; }, 1800);
+
+            setTimeout(() => {
+                previewBox.classList.remove('scanning');
+                document.getElementById('aiLoading').classList.add('hidden');
+                
+                // Select a random realistic suggestion
+                const result = aiSuggestions[Math.floor(Math.random() * aiSuggestions.length)];
+                document.getElementById('resFaceShape').innerText = `فرم صورت: ${result.shape}`;
+                document.getElementById('resStyle1').innerText = result.style1;
+                document.getElementById('resDesc1').innerText = result.desc1;
+                document.getElementById('resStyle2').innerText = result.style2;
+                lastSelectedStyle = `${result.style1} (فرم ${result.shape})`;
+
+                document.getElementById('aiResult').classList.remove('hidden');
+            }, 2600);
+        }
+
+        // Link AI Result to Booking
+        function bookWithAIResult() {
+            document.getElementById('serviceSelect').value = "اصلاح تخصصی مو";
+            document.getElementById('aiNoteContainer').classList.remove('hidden');
+            document.getElementById('aiNoteInput').value = lastSelectedStyle;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Quick Select Service
+        function selectService(serviceName) {
+            document.getElementById('serviceSelect').value = serviceName;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle Booking Submission
+        function submitBooking(e) {
+            e.preventDefault();
+            document.getElementById('bookingForm').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.remove('hidden');
+        }
+
+        function resetBooking() {
+            document.getElementById('bookingForm').reset();
+            document.getElementById('aiNoteContainer').classList.add('hidden');
+            document.getElementById('bookingSuccess').classList.add('hidden');
+            document.getElementById('bookingForm').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
